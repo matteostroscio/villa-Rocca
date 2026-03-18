@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Villa Rocca — Sardegna · Sul Mare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2ea;--linen:#ede6d6;--sand:#d4b896;--terra:#9b4a28;--sea:#2c6e8a;--deep:#0f2235;--dark:#1a1a1a;--muted:rgba(26,26,26,0.45);--airbnb:#FF5A5F}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;width:100%}
+img{display:block;max-width:100%}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:1.5rem clamp(1.2rem,5vw,4rem);transition:all .4s}
+#nav.solid{background:rgba(247,242,234,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,184,150,.25);box-shadow:0 2px 24px rgba(0,0,0,.06);padding:1rem clamp(1.2rem,5vw,4rem)}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;letter-spacing:.12em;color:#fff;text-decoration:none;transition:color .4s}
+#nav.solid .logo{color:var(--dark)}
+.nav-links{display:flex;gap:2rem;align-items:center;list-style:none}
+.nav-links a{font-size:.65rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none;transition:color .3s}
+#nav.solid .nav-links a{color:var(--muted)}
+.nav-links a:hover,#nav.solid .nav-links a:hover{color:var(--terra)}
+.nav-book{background:var(--terra);color:#fff!important;padding:.55rem 1.4rem;transition:background .25s!important}
+.nav-book:hover{background:#7d3a1e!important}
+/* Language switcher */
+.lang-sw{position:relative}
+.lang-btn{background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);padding:.35rem .7rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.12em;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:border-color .2s}
+#nav.solid .lang-btn{border-color:rgba(26,26,26,.2);color:var(--muted)}
+.lang-btn:hover{border-color:var(--terra)}
+.lang-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid rgba(26,26,26,.1);box-shadow:0 8px 24px rgba(0,0,0,.1);min-width:120px;display:none;z-index:999}
+.lang-dropdown.open{display:block}
+.lang-opt{display:block;width:100%;padding:.55rem .9rem;font-family:'Jost',sans-serif;font-size:.72rem;color:var(--dark);background:none;border:none;text-align:left;cursor:pointer;transition:background .15s;letter-spacing:.05em}
+.lang-opt:hover{background:rgba(155,74,40,.08);color:var(--terra)}
+.lang-opt.active{color:var(--terra);font-weight:500}
+/* HERO */
+#hero{height:100svh;min-height:600px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,34,53,.2) 0%,rgba(15,34,53,.72) 100%),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85') center/cover no-repeat}
+.hero-anchors{position:absolute;top:6rem;right:clamp(1.2rem,5vw,4rem);display:flex;flex-direction:column;align-items:flex-end;gap:.8rem}
+.ab{display:flex;align-items:center;gap:.7rem;background:rgba(15,34,53,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);padding:.6rem 1rem;text-decoration:none;transition:border-color .25s,background .25s}
+.ab:hover{border-color:rgba(255,90,95,.6);background:rgba(255,90,95,.1)}
+.ab-score{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;line-height:1;display:block}
+.ab-sub{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:.15rem;display:block}
+.shb{display:flex;align-items:center;gap:.5rem;background:rgba(255,90,95,.15);backdrop-filter:blur(12px);border:1px solid rgba(255,90,95,.4);padding:.45rem .9rem;border-radius:20px;text-decoration:none;transition:background .25s}
+.shb:hover{background:rgba(255,90,95,.25)}
+.shb span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;font-weight:500}
+.hero-content{position:relative;z-index:2;padding:0 clamp(1.2rem,5vw,4rem) clamp(3rem,8vh,6rem)}
+.eyebrow{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--sand);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--sand)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,6rem);font-weight:400;line-height:1.05;color:#fff;margin-bottom:1.4rem}
+h1 em{font-style:italic;color:rgba(255,255,255,.6)}
+.hero-sub{font-size:clamp(.82rem,1.5vw,.95rem);font-weight:300;color:rgba(255,255,255,.65);line-height:1.9;max-width:440px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:background .25s,transform .2s,border-color .25s}
+.btn-p{background:var(--terra);color:#fff}
+.btn-p:hover{background:#7d3a1e;transform:translateY(-2px)}
+.btn-g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-g:hover{border-color:rgba(255,255,255,.7)}
+/* RIBBON */
+.ribbon{display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep)}
+.rib{padding:1.8rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.06);text-decoration:none;transition:background .3s}
+.rib:last-child{border-right:none}
+.rib.lk:hover{background:rgba(255,90,95,.08)}
+.rn{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;line-height:1;display:block}
+.rn em{font-style:italic;color:var(--sand)}
+.rl{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.4rem;display:block}
+.rib.lk .rl{color:var(--airbnb)}
+/* SECTIONS */
+.sec{padding:6rem clamp(1.2rem,5vw,4rem)}
+.sec.dk{background:var(--deep)}
+.sec.ln{background:var(--linen)}
+.lbl{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+.lbl::before{content:'';display:inline-block;width:20px;height:1px;background:var(--terra)}
+.sec.dk .lbl{color:var(--sand)}
+.sec.dk .lbl::before{background:var(--sand)}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.15;color:var(--dark)}
+h2 em{font-style:italic;color:var(--terra)}
+.sec.dk h2{color:#fff}
+.sec.dk h2 em{color:var(--sand)}
+/* GALLERY */
+.gal-top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:3rem;align-items:end}
+.gal-top p{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.9;margin-top:1.2rem}
+.pq{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--dark);line-height:1.65;border-left:2px solid var(--sand);padding-left:1.4rem}
+.mosaic{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:300px 240px;gap:6px;width:100%}
+.mos{overflow:hidden;position:relative}
+.mos:first-child{grid-row:1/3}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.mos:hover img{transform:scale(1.04)}
+.rstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.rc{position:relative;overflow:hidden;height:200px}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.rc:hover img{transform:scale(1.05)}
+.rlbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(15,34,53,.85),transparent);padding:1.5rem 1rem .8rem;font-family:'Playfair Display',serif;font-size:.9rem;font-style:italic;color:rgba(255,255,255,.9)}
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;align-items:center}
+.simg{position:relative}
+.simg img{width:100%;height:480px;object-fit:cover}
+.sframe{position:absolute;bottom:-16px;right:-16px;width:120px;height:120px;border:1px solid rgba(212,184,150,.4);z-index:-1}
+.stxt p{font-size:.9rem;font-weight:300;color:var(--muted);line-height:2;margin-bottom:1.4rem}
+.stxt p strong{color:var(--dark);font-weight:500}
+.stxt blockquote{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--dark);line-height:1.6;margin:2rem 0}
+/* EXTRAS — compact */
+.ext-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(26,26,26,.08);margin-top:2.5rem}
+.ec{background:var(--cream);padding:1.6rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;transition:background .25s}
+.ec:hover{background:#fff}
+.ei{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.ec h3{font-size:.82rem;font-weight:500;color:var(--dark);margin-bottom:.25rem;letter-spacing:.02em}
+.ec p{font-size:.75rem;font-weight:300;color:var(--muted);line-height:1.65}
+.epill{display:inline-block;margin-top:.4rem;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);border:1px solid rgba(155,74,40,.25);padding:.2rem .5rem}
+/* BOOKING */
+.bwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;margin-top:3rem;align-items:start}
+.bleft h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--dark);margin-bottom:.3rem}
+.pb{margin:1.8rem 0;padding:1.5rem 0;border-top:1px solid rgba(26,26,26,.1);border-bottom:1px solid rgba(26,26,26,.1)}
+.pbig{font-family:'Playfair Display',serif;font-size:3rem;color:var(--terra);line-height:1}
+.pbig sup{font-size:1.4rem;vertical-align:super}
+.pnote{font-size:.7rem;color:var(--muted);margin-top:.4rem;letter-spacing:.08em}
+.spill{display:inline-flex;align-items:center;gap:.4rem;background:rgba(155,74,40,.08);border:1px solid rgba(155,74,40,.2);color:var(--terra);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;margin-top:.8rem}
+.incl{list-style:none;margin:1.5rem 0}
+.incl li{padding:.55rem 0;border-bottom:1px solid rgba(26,26,26,.07);font-size:.82rem;font-weight:300;color:rgba(26,26,26,.65);display:flex;align-items:flex-start;gap:.75rem}
+.incl li::before{content:'—';color:var(--sand);flex-shrink:0}
+/* Calendar */
+.cw{background:#fff;border:1px solid rgba(26,26,26,.08);box-shadow:0 8px 40px rgba(26,26,26,.07);padding:clamp(1.2rem,4vw,2rem)}
+.cnote{background:rgba(44,110,138,.06);border:1px solid rgba(44,110,138,.15);padding:.8rem 1rem;margin-bottom:1.2rem;display:flex;align-items:flex-start;gap:.6rem;font-size:.72rem;font-weight:300;color:var(--sea);line-height:1.6}
+.cnote a{color:var(--sea)}
+.chdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.ctitle{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark)}
+.cbtn{width:30px;height:30px;border:1px solid rgba(26,26,26,.12);background:none;cursor:pointer;color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:border-color .2s}
+.cbtn:hover{border-color:var(--terra)}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cwd{text-align:center;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem 0}
+.cd{text-align:center;padding:.55rem 0;font-size:.8rem;font-weight:300;cursor:pointer;border-radius:1px;transition:background .15s,color .15s;position:relative;color:rgba(26,26,26,.75);user-select:none}
+.cd:hover:not(.bk):not(.em):not(.ps){background:rgba(155,74,40,.1);color:var(--terra)}
+.cd.sel{background:var(--terra)!important;color:#fff!important;font-weight:500}
+.cd.rng{background:rgba(155,74,40,.07)}
+.cd.bk{color:rgba(26,26,26,.2);cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent,transparent 3px,rgba(26,26,26,.04) 3px,rgba(26,26,26,.04) 4px)}
+.cd.ps{color:rgba(26,26,26,.15);cursor:not-allowed}
+.cd.em{cursor:default}
+.cd.td{color:var(--sea);font-weight:600}
+.cleg{display:flex;gap:1.2rem;margin-top:.8rem}
+.leg{display:flex;align-items:center;gap:.4rem;font-size:.6rem;color:var(--muted)}
+.ldot{width:8px;height:8px;border-radius:50%}
+.drow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;padding-top:1rem;border-top:1px solid rgba(26,26,26,.07)}
+.dc label{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.3rem}
+.dv{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);min-height:1.4rem}
+.grow{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-top:1px solid rgba(26,26,26,.07);border-bottom:1px solid rgba(26,26,26,.07);margin-bottom:1rem}
+.grow label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.gctrl{display:flex;align-items:center;gap:1rem}
+.gb{width:28px;height:28px;border:1px solid rgba(26,26,26,.15);background:none;cursor:pointer;color:var(--dark);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.gb:hover{border-color:var(--terra)}
+#gc{font-family:'Playfair Display',serif;font-size:1.2rem;min-width:18px;text-align:center}
+.pbd{font-size:.78rem;font-weight:300;color:rgba(26,26,26,.55);margin-bottom:1rem;display:none}
+.pbd .r{display:flex;justify-content:space-between;padding:.3rem 0}
+.pbd .tot{border-top:1px solid rgba(26,26,26,.1);margin-top:.5rem;padding-top:.6rem;color:var(--dark);font-weight:500;font-size:.88rem}
+.sw{display:none;margin-bottom:1rem}
+.sw label{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.5rem}
+#ce{border:1px solid rgba(26,26,26,.12);padding:.8rem 1rem;background:var(--cream)}
+#ceerr{color:#c0392b;font-size:.75rem;margin-top:.4rem;min-height:1rem}
+.bkbtn{width:100%;background:var(--terra);color:#fff;border:none;padding:1rem;font-family:'Jost',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .2s}
+.bkbtn:hover:not(:disabled){background:#7d3a1e;transform:translateY(-1px)}
+.bkbtn:disabled{background:rgba(155,74,40,.3);cursor:not-allowed}
+.strust{text-align:center;margin-top:.7rem;font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+.icalinfo{margin-top:1rem;background:rgba(15,34,53,.04);border:1px solid rgba(15,34,53,.1);padding:.8rem 1rem;font-size:.7rem;font-weight:300;color:rgba(26,26,26,.5);line-height:1.7}
+.icalinfo strong{color:var(--dark);font-weight:500}
+/* REVIEWS — solo score totale */
+.rhd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem}
+.rscore{display:flex;align-items:center;gap:1.5rem}
+.rbig{font-family:'Playfair Display',serif;font-size:5rem;color:#fff;line-height:1}
+.rmeta .stars{color:var(--sand);font-size:1.2rem;letter-spacing:.12em}
+.rmeta .cnt{font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.15em;margin-top:.4rem}
+.aplp{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(255,90,95,.35);padding:.6rem 1.2rem;border-radius:24px;color:var(--airbnb);text-decoration:none;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;transition:background .25s;margin-top:.8rem}
+.aplp:hover{background:rgba(255,90,95,.1)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:1.8rem;position:relative}
+.rcard::before{content:'"';font-family:'Playfair Display',serif;font-size:5rem;line-height:1;color:rgba(212,184,150,.15);position:absolute;top:.6rem;left:1rem}
+.rtxt{font-size:.83rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;font-style:italic;margin-bottom:1.2rem}
+.rauth{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,184,150,.6)}
+.rstars{color:var(--sand);font-size:.75rem;margin-bottom:.7rem}
+/* CONTACT */
+.cwrap{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;margin-top:3rem;align-items:start}
+.cleft p{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.9;margin:1.2rem 0 2rem}
+.cblock{margin-bottom:1.6rem}
+.cblock .cl{font-size:.56rem;letter-spacing:.25em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:.3rem}
+.cblock .cv{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark)}
+.form{display:flex;flex-direction:column;gap:1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column}
+.fg label{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.fg input,.fg textarea,.fg select{background:#fff;border:1px solid rgba(26,26,26,.1);padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;color:var(--dark);outline:none;resize:vertical;transition:border-color .25s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--sea)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(26,26,26,.2)}
+.fg select option{background:#fff}
+/* FOOTER */
+footer{background:var(--dark);padding:2.5rem clamp(1.2rem,5vw,4rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flogo{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:.14em;color:#fff;text-decoration:none}
+.flogo span{color:var(--sand)}
+.fleg{font-size:.62rem;color:rgba(255,255,255,.2);font-weight:300}
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;background:var(--deep);color:#fff;padding:1.2rem 1.8rem;border-left:3px solid var(--sand);box-shadow:0 8px 32px rgba(0,0,0,.3);font-size:.8rem;font-weight:300;max-width:300px;transform:translateY(80px);opacity:0;transition:transform .4s ease,opacity .4s ease}
+.toast.show{transform:translateY(0);opacity:1}
+.toast strong{display:block;color:var(--sand);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.3rem}
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .gal-top{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px}
+  .mos:first-child{grid-row:auto;grid-column:1/3;height:260px}
+  .rstrip{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr;gap:2.5rem}
+  .simg img{height:280px}
+  .sframe{display:none}
+  .ext-grid{grid-template-columns:1fr 1fr}
+  .bwrap{grid-template-columns:1fr;gap:2.5rem}
+  .rgrid{grid-template-columns:1fr}
+  .cwrap{grid-template-columns:1fr;gap:2.5rem}
+  .frow{grid-template-columns:1fr}
+  .ribbon{grid-template-columns:repeat(2,1fr)}
+  footer{flex-direction:column;text-align:center}
+  .hero-anchors{display:none}
+  .rhd{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:540px){
+  .ext-grid{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr;grid-template-rows:auto}
+  .mos:first-child{grid-column:auto;height:240px}
+  .mos{height:200px}
+  .rstrip{grid-template-columns:1fr 1fr}
+  .rc{height:160px}
+  h1{font-size:2.6rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Villa Rocca</a>
+  <ul class="nav-links">
+    <li><a href="#gallery" data-i18n="nav_gallery">La Villa</a></li>
+    <li><a href="#story" data-i18n="nav_story">La Storia</a></li>
+    <li><a href="#extras" data-i18n="nav_services">Servizi</a></li>
+    <li><a href="#reviews" data-i18n="nav_reviews">Recensioni</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contatti</a></li>
+    <li><a href="#booking" class="nav-book" data-i18n="nav_book">Prenota</a></li>
+    <li class="lang-sw">
+      <button class="lang-btn" id="langBtn">🌐 <span id="langLabel">IT</span></button>
+      <div class="lang-dropdown" id="langDrop">
+        <button class="lang-opt active" data-lang="it">🇮🇹 Italiano</button>
+        <button class="lang-opt" data-lang="en">🇬🇧 English</button>
+        <button class="lang-opt" data-lang="fr">🇫🇷 Français</button>
+        <button class="lang-opt" data-lang="de">🇩🇪 Deutsch</button>
+        <button class="lang-opt" data-lang="es">🇪🇸 Español</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-anchors">
+    <a href="https://www.airbnb.it/rooms/4011698/reviews" target="_blank" rel="noopener" class="ab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#FF5A5F"/></svg>
+      <div><span class="ab-score">★ 4,91</span><span class="ab-sub" data-i18n="hero_reviews">99 recensioni su Airbnb →</span></div>
+    </a>
+    <a href="https://www.airbnb.it/h/amazingvillaonthebeach" target="_blank" rel="noopener" class="shb">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" fill="#FF5A5F"/></svg>
+      <span data-i18n="hero_superhost">Superhost · 12 anni</span>
+    </a>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">Quartu Sant'Elena, Sardegna · Flumini</p>
+    <h1 data-i18n="hero_title">Il mare,<br><em>senza confini</em></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Villa Rocca è un'esclusiva villa fronte mare con accesso diretto alla spiaggia, tre camere matrimoniali, giardino privato e tramonti che tolgono il fiato. Completamente ristrutturata nel 2026.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-p" data-i18n="hero_cta1">Prenota direttamente</a>
+      <a href="#gallery" class="btn btn-g" data-i18n="hero_cta2">Scopri la villa</a>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon">
+  <div class="rib"><span class="rn">6</span><span class="rl" data-i18n="rib_guests">Ospiti max</span></div>
+  <div class="rib"><span class="rn"><em>3</em></span><span class="rl" data-i18n="rib_rooms">Camere matrimoniali</span></div>
+  <div class="rib"><span class="rn">0<em>m</em></span><span class="rl" data-i18n="rib_sea">Dal mare</span></div>
+  <a href="https://www.airbnb.it/rooms/4011698/reviews" target="_blank" rel="noopener" class="rib lk" style="text-decoration:none">
+    <span class="rn">★ 4,91</span>
+    <span class="rl">99 <span data-i18n="rib_reviews">recensioni Airbnb</span> ↗</span>
+  </a>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec">
+  <div class="gal-top">
+    <div>
+      <p class="lbl" data-i18n="gal_label">La Villa</p>
+      <h2 data-i18n="gal_title">Fronte mare,<br><em>sempre</em></h2>
+      <p data-i18n="gal_text">Il cancello del giardino si apre direttamente sulla spiaggia di Flumini. Nessuna strada da attraversare. Solo tu, la sabbia e il mare cristallino della Sardegna.</p>
+    </div>
+    <blockquote class="pq" data-i18n="gal_quote">"Svegliarsi con il ritmo dolce delle onde, attraversare il giardino a piedi nudi e aprire il cancello — il mare a pochi passi."</blockquote>
+  </div>
+  <div class="mosaic" id="mosaic">
+    <div class="mos"><img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/18335be5-6bca-4324-bf6d-4422adae49d1.jpeg" data-fallback="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1200&q=85" alt="Villa Rocca"></div>
+    <div class="mos"><img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/21a1c7bc-7714-4605-8673-1778234d6e8e.png" data-fallback="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=720&q=80" alt="Villa Rocca"></div>
+    <div class="mos"><img data-src="https://a0.muscache.com/im/pictures/51870288/c11e8d2b_original.jpg" data-fallback="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=720&q=80" alt="Vista mare"></div>
+    <div class="mos"><img data-src="https://a0.muscache.com/im/pictures/51856517/e9f2a9f8_original.jpg" data-fallback="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=720&q=80" alt="Giardino"></div>
+    <div class="mos"><img data-src="https://a0.muscache.com/im/pictures/94bff0bc-e48a-48ae-943a-0ba0d8db58f5.jpg" data-fallback="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=720&q=80" alt="Esterno"></div>
+  </div>
+  <div class="rstrip">
+    <div class="rc"><img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/feb8ff8a-e8b8-433f-b52a-ca9b628a9456.png" data-fallback="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=720&q=80" alt="Camera 1"><div class="rlbl" data-i18n="room1">Camera Master 1</div></div>
+    <div class="rc"><img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/dac25ac6-a03e-449a-8218-6ffd0dd3e582.png" data-fallback="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=720&q=80" alt="Camera 2"><div class="rlbl" data-i18n="room2">Camera Master 2</div></div>
+    <div class="rc"><img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/38b51a26-ee88-42eb-84e0-bd77ed9b57ee.png" data-fallback="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=720&q=80" alt="Camera 3"><div class="rlbl" data-i18n="room3">Terza Camera</div></div>
+    <div class="rc"><img data-src="https://a0.muscache.com/im/pictures/2d24d4cf-d047-4c86-8696-472a188e9fb9.jpg" data-fallback="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=720&q=80" alt="Salotto"><div class="rlbl" data-i18n="room4">Salotto & Living</div></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="sec ln">
+  <div class="story-grid">
+    <div class="simg">
+      <img data-src="https://a0.muscache.com/im/pictures/hosting/Hosting-4011698/original/18335be5-6bca-4324-bf6d-4422adae49d1.jpeg" data-fallback="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=900&q=85" alt="Villa Rocca">
+      <div class="sframe"></div>
+    </div>
+    <div class="stxt">
+      <p class="lbl" data-i18n="story_label">La nostra storia</p>
+      <h2 data-i18n="story_title">Un pezzo<br><em>di cuore</em></h2>
+      <blockquote data-i18n="story_quote">"È stata costruita quando mia madre aveva pochi mesi. Qui ho fatto il mio primo tuffo — e oggi lo stesso mare accoglie i miei figli."</blockquote>
+      <p data-i18n="story_p1">Nel 2026 la villa è stata completamente rinnovata: <strong>nuovi pavimenti in tutta la casa</strong>, arredi contemporanei, due camere master con bagno en suite privato. Ma l'anima è rimasta la stessa.</p>
+      <p data-i18n="story_p2">L'ampio giardino fronte mare è il cuore della casa — ideale per lunghi pranzi in famiglia, aperitivi al tramonto e <strong>cene sotto le stelle sarde</strong>.</p>
+      <p style="font-size:.78rem;color:var(--muted)" data-i18n="story_host">Host: Matteo · Superhost · 12 anni · Risponde entro 1 ora · IT, EN, FR, ES</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRAS — compact -->
+<section id="extras" class="sec">
+  <p class="lbl" data-i18n="ext_label">Servizi</p>
+  <h2 data-i18n="ext_title">Tutto incluso,<br><em>e qualcosa in più</em></h2>
+  <div class="ext-grid">
+    <div class="ec"><div class="ei">🌊</div><div><h3 data-i18n="e1_t">Accesso diretto al mare</h3><p data-i18n="e1_p">Cancello privato sulla spiaggia di Flumini.</p></div></div>
+    <div class="ec"><div class="ei">👨‍🍳</div><div><h3 data-i18n="e2_t">Private Chef</h3><p data-i18n="e2_p">Chef sardo in villa su richiesta.</p><span class="epill" data-i18n="on_request">Su richiesta</span></div></div>
+    <div class="ec"><div class="ei">🚗</div><div><h3 data-i18n="e3_t">Transfer Aeroporto</h3><p data-i18n="e3_p">Da/per Cagliari-Elmas su prenotazione.</p><span class="epill" data-i18n="on_request">Su richiesta</span></div></div>
+    <div class="ec"><div class="ei">🛏</div><div><h3 data-i18n="e4_t">Biancheria Alberghiera</h3><p data-i18n="e4_p">Lenzuola e asciugamani professionali inclusi.</p></div></div>
+    <div class="ec"><div class="ei">🔥</div><div><h3 data-i18n="e5_t">Camino & Living</h3><p data-i18n="e5_p">Zona living con camino in pietra.</p></div></div>
+    <div class="ec"><div class="ei">❄️</div><div><h3 data-i18n="e6_t">Comfort Completo</h3><p data-i18n="e6_p">A/C, Wi-Fi fibra, cucina attrezzata.</p></div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="sec ln">
+  <p class="lbl" data-i18n="bk_label">Prenota direttamente</p>
+  <h2 data-i18n="bk_title">Niente intermediari,<br><em>niente commissioni</em></h2>
+  <div class="bwrap">
+    <div class="bleft">
+      <h3>Villa Rocca</h3>
+      <p style="font-size:.8rem;color:var(--muted);font-weight:300" data-i18n="bk_loc">Quartu Sant'Elena · Flumini · Fronte mare</p>
+      <div class="pb">
+        <div class="pbig"><sup>€</sup>160</div>
+        <div class="pnote" data-i18n="bk_per_night">A NOTTE · IVA INCLUSA · DA APRILE 2026</div>
+        <div class="spill" data-i18n="bk_save">💸 Risparmi ~15% rispetto ad Airbnb</div>
+      </div>
+      <ul class="incl">
+        <li data-i18n="inc1">Check-in dalle 14:00 · Check-out entro le 10:00</li>
+        <li data-i18n="inc2">Biancheria da letto e bagno professionale</li>
+        <li data-i18n="inc3">Pulizie finali incluse</li>
+        <li data-i18n="inc4">Assistenza email entro 1 ora</li>
+        <li data-i18n="inc5">Cancellazione gratuita fino a 14 giorni prima</li>
+        <li data-i18n="inc6">Welcome kit con prodotti locali sardi</li>
+      </ul>
+    </div>
+    <div class="cw">
+      <div class="cnote" id="cnote"><span>⏳</span><span data-i18n="cal_loading">Caricamento disponibilità da Airbnb…</span></div>
+      <div class="chdr">
+        <button class="cbtn" id="pm">&#8249;</button>
+        <span class="ctitle" id="ct">—</span>
+        <button class="cbtn" id="nm">&#8250;</button>
+      </div>
+      <div class="cgrid" id="cg">
+        <div class="cwd" data-i18n="d_mon">Lun</div><div class="cwd" data-i18n="d_tue">Mar</div><div class="cwd" data-i18n="d_wed">Mer</div>
+        <div class="cwd" data-i18n="d_thu">Gio</div><div class="cwd" data-i18n="d_fri">Ven</div><div class="cwd" data-i18n="d_sat">Sab</div><div class="cwd" data-i18n="d_sun">Dom</div>
+      </div>
+      <div class="cleg">
+        <div class="leg"><div class="ldot" style="background:var(--terra)"></div><span data-i18n="leg_sel">Selezionato</span></div>
+        <div class="leg"><div class="ldot" style="background:rgba(26,26,26,.15)"></div><span data-i18n="leg_bk">Non disponibile</span></div>
+      </div>
+      <div class="drow">
+        <div class="dc"><label data-i18n="checkin">Check-in</label><div class="dv" id="ci">—</div></div>
+        <div class="dc"><label data-i18n="checkout">Check-out</label><div class="dv" id="co">—</div></div>
+      </div>
+      <div class="grow">
+        <label data-i18n="guests">Ospiti</label>
+        <div class="gctrl"><button class="gb" id="gm">−</button><span id="gc">2</span><button class="gb" id="gp">+</button></div>
+      </div>
+      <div class="pbd" id="pbd">
+        <div class="r"><span id="nl">—</span><span id="na">—</span></div>
+        <div class="r"><span data-i18n="cleaning">Pulizie finali</span><span>€100</span></div>
+        <div class="r tot"><span data-i18n="total">Totale</span><span id="gt">—</span></div>
+      </div>
+      <div class="sw" id="sw">
+        <label data-i18n="payment">Pagamento sicuro con Stripe</label>
+        <div id="ce"></div><div id="ceerr"></div>
+      </div>
+      <button class="bkbtn" id="bb" disabled data-i18n="bk_btn_default">Seleziona le date per procedere</button>
+      <p class="strust">🔒 Stripe · SSL</p>
+      <div class="icalinfo"><strong data-i18n="ical_title">📡 Calendario sincronizzato con Airbnb.</strong> <span data-i18n="ical_sub">Le date occupate vengono lette in tempo reale dal calendario Airbnb.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS — solo score totale, no spaccato -->
+<section id="reviews" class="sec dk">
+  <div class="rhd">
+    <div>
+      <p class="lbl" data-i18n="rev_label">Recensioni</p>
+      <h2 data-i18n="rev_title">Cosa dicono<br><em>gli ospiti</em></h2>
+    </div>
+    <div class="rscore">
+      <span class="rbig">4,91</span>
+      <div class="rmeta">
+        <div class="stars">★★★★★</div>
+        <div class="cnt" data-i18n="rev_count">99 RECENSIONI VERIFICATE</div>
+        <a href="https://www.airbnb.it/rooms/4011698/reviews" target="_blank" rel="noopener" class="aplp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#FF5A5F"/></svg>
+          <span data-i18n="rev_link">Leggi tutte su Airbnb →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="rgrid">
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt" data-i18n="r1_text">Posto magico. Il cancello che si apre direttamente sulla spiaggia è qualcosa che non dimenticherò. Matteo è stato un host impeccabile, disponibile in ogni momento.</p><span class="rauth" data-i18n="r1_auth">Giulia M. · Luglio 2024</span></div>
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt" data-i18n="r2_text">Due settimane con la famiglia. I bambini non volevano tornare a casa. Posizione imbattibile, casa ben tenuta e confortevole. Torneremo sicuramente.</p><span class="rauth" data-i18n="r2_auth">Thomas B. · Agosto 2024</span></div>
+    <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt" data-i18n="r3_text">Il soggiorno più bello degli ultimi anni. La cena con il private chef sardo è stato il momento clou della vacanza. Villa esattamente come nelle foto.</p><span class="rauth" data-i18n="r3_auth">Federica L. · Giugno 2024</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <p class="lbl" data-i18n="ct_label">Contatti</p>
+  <h2 data-i18n="ct_title">Hai domande?<br><em>Scrivici</em></h2>
+  <div class="cwrap">
+    <div class="cleft">
+      <p data-i18n="ct_text">Siamo a disposizione per informazioni sulla villa, le spiagge nei dintorni, o per organizzare servizi extra come il private chef o il transfer.</p>
+      <div class="cblock"><span class="cl">Email</span><span class="cv">info@villa-rocca.it</span></div>
+      <div class="cblock"><span class="cl" data-i18n="ct_loc_l">Posizione</span><span class="cv">Flumini, Quartu Sant'Elena, Sardegna</span></div>
+      <div class="cblock"><span class="cl" data-i18n="ct_resp_l">Risposta</span><span class="cv" data-i18n="ct_resp_v">Entro 1 ora</span></div>
+    </div>
+    <form class="form" id="cf">
+      <div class="frow">
+        <div class="fg"><label data-i18n="f_name">Nome e Cognome</label><input type="text" data-i18n-ph="f_name_ph" placeholder="Mario Rossi"></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="mario@email.com"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label data-i18n="f_period">Periodo di interesse</label><input type="text" data-i18n-ph="f_period_ph" placeholder="es. Luglio 2026"></div>
+        <div class="fg"><label data-i18n="f_guests">Numero ospiti</label>
+          <select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </div>
+      </div>
+      <div class="fg"><label data-i18n="f_msg">Messaggio</label><textarea rows="4" data-i18n-ph="f_msg_ph" placeholder="Scrivi la tua domanda…"></textarea></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:.5rem">
+        <button type="submit" class="btn btn-p" data-i18n="f_send">Invia messaggio →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="flogo">Villa <span>Rocca</span></a>
+  <p class="fleg">© 2026 · P.IVA IT092051C2000S1251 · Quartu Sant'Elena, Sardegna</p>
+</footer>
+
+<div class="toast" id="toast"><strong id="tt"></strong><span id="tm"></span></div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+// ═══════════════════════════════════════════
+// 1. TRADUZIONI
+// ═══════════════════════════════════════════
+const TRANSLATIONS = {
+  it:{
+    nav_gallery:'La Villa',nav_story:'La Storia',nav_services:'Servizi',nav_reviews:'Recensioni',nav_contact:'Contatti',nav_book:'Prenota',
+    hero_reviews:'99 recensioni su Airbnb →',hero_superhost:'Superhost · 12 anni',
+    hero_title:'Il mare,<br><em>senza confini</em>',
+    hero_sub:'Villa Rocca è un\'esclusiva villa fronte mare con accesso diretto alla spiaggia, tre camere matrimoniali, giardino privato e tramonti che tolgono il fiato. Completamente ristrutturata nel 2026.',
+    hero_cta1:'Prenota direttamente',hero_cta2:'Scopri la villa',
+    rib_guests:'Ospiti max',rib_rooms:'Camere matrimoniali',rib_sea:'Dal mare',rib_reviews:'recensioni Airbnb',
+    gal_label:'La Villa',gal_title:'Fronte mare,<br><em>sempre</em>',
+    gal_text:'Il cancello del giardino si apre direttamente sulla spiaggia di Flumini. Nessuna strada da attraversare. Solo tu, la sabbia e il mare cristallino della Sardegna.',
+    gal_quote:'"Svegliarsi con il ritmo dolce delle onde, attraversare il giardino a piedi nudi e aprire il cancello — il mare a pochi passi."',
+    room1:'Camera Master 1',room2:'Camera Master 2',room3:'Terza Camera',room4:'Salotto & Living',
+    story_label:'La nostra storia',story_title:'Un pezzo<br><em>di cuore</em>',
+    story_quote:'"È stata costruita quando mia madre aveva pochi mesi. Qui ho fatto il mio primo tuffo — e oggi lo stesso mare accoglie i miei figli."',
+    story_p1:'Nel 2026 la villa è stata completamente rinnovata: <strong>nuovi pavimenti in tutta la casa</strong>, arredi contemporanei, due camere master con bagno en suite privato. Ma l\'anima è rimasta la stessa.',
+    story_p2:'L\'ampio giardino fronte mare è il cuore della casa — ideale per lunghi pranzi in famiglia, aperitivi al tramonto e <strong>cene sotto le stelle sarde</strong>.',
+    story_host:'Host: Matteo · Superhost · 12 anni · Risponde entro 1 ora · IT, EN, FR, ES',
+    ext_label:'Servizi',ext_title:'Tutto incluso,<br><em>e qualcosa in più</em>',
+    e1_t:'Accesso diretto al mare',e1_p:'Cancello privato sulla spiaggia di Flumini.',
+    e2_t:'Private Chef',e2_p:'Chef sardo in villa su richiesta.',
+    e3_t:'Transfer Aeroporto',e3_p:'Da/per Cagliari-Elmas su prenotazione.',
+    e4_t:'Biancheria Alberghiera',e4_p:'Lenzuola e asciugamani professionali inclusi.',
+    e5_t:'Camino & Living',e5_p:'Zona living con camino in pietra.',
+    e6_t:'Comfort Completo',e6_p:'A/C, Wi-Fi fibra, cucina attrezzata.',
+    on_request:'Su richiesta',
+    bk_label:'Prenota direttamente',bk_title:'Niente intermediari,<br><em>niente commissioni</em>',
+    bk_loc:'Quartu Sant\'Elena · Flumini · Fronte mare',bk_per_night:'A NOTTE · IVA INCLUSA · DA APRILE 2026',
+    bk_save:'💸 Risparmi ~15% rispetto ad Airbnb',
+    inc1:'Check-in dalle 14:00 · Check-out entro le 10:00',inc2:'Biancheria da letto e bagno professionale',
+    inc3:'Pulizie finali incluse',inc4:'Assistenza email entro 1 ora',
+    inc5:'Cancellazione gratuita fino a 14 giorni prima',inc6:'Welcome kit con prodotti locali sardi',
+    cal_loading:'Caricamento disponibilità da Airbnb…',
+    d_mon:'Lun',d_tue:'Mar',d_wed:'Mer',d_thu:'Gio',d_fri:'Ven',d_sat:'Sab',d_sun:'Dom',
+    leg_sel:'Selezionato',leg_bk:'Non disponibile',
+    checkin:'Check-in',checkout:'Check-out',guests:'Ospiti',cleaning:'Pulizie finali',total:'Totale',
+    payment:'Pagamento sicuro con Stripe',
+    bk_btn_default:'Seleziona le date per procedere',bk_btn_checkout:'Seleziona data di check-out',
+    bk_btn_pay:'Conferma e Paga',
+    ical_title:'📡 Calendario sincronizzato con Airbnb.',ical_sub:'Le date occupate vengono lette in tempo reale dal calendario Airbnb.',
+    rev_label:'Recensioni',rev_title:'Cosa dicono<br><em>gli ospiti</em>',rev_count:'99 RECENSIONI VERIFICATE',rev_link:'Leggi tutte su Airbnb →',
+    r1_text:'Posto magico. Il cancello che si apre direttamente sulla spiaggia è qualcosa che non dimenticherò. Matteo è stato un host impeccabile, disponibile in ogni momento.',r1_auth:'Giulia M. · Luglio 2024',
+    r2_text:'Due settimane con la famiglia. I bambini non volevano tornare a casa. Posizione imbattibile, casa ben tenuta e confortevole. Torneremo sicuramente.',r2_auth:'Thomas B. · Agosto 2024',
+    r3_text:'Il soggiorno più bello degli ultimi anni. La cena con il private chef sardo è stato il momento clou della vacanza. Villa esattamente come nelle foto.',r3_auth:'Federica L. · Giugno 2024',
+    ct_label:'Contatti',ct_title:'Hai domande?<br><em>Scrivici</em>',
+    ct_text:'Siamo a disposizione per informazioni sulla villa, le spiagge nei dintorni, o per organizzare servizi extra come il private chef o il transfer.',
+    ct_loc_l:'Posizione',ct_resp_l:'Risposta',ct_resp_v:'Entro 1 ora',
+    f_name:'Nome e Cognome',f_name_ph:'Mario Rossi',f_period:'Periodo di interesse',f_period_ph:'es. Luglio 2026',
+    f_guests:'Numero ospiti',f_msg:'Messaggio',f_msg_ph:'Scrivi la tua domanda…',f_send:'Invia messaggio →',
+    toast_contact_t:'Messaggio inviato',toast_contact_m:'Risponderemo entro poche ore. Grazie!',
+    toast_book_t:'Richiesta inviata',toast_book_m:'Ti contatteremo a breve per confermare.',
+    cal_ok:'Disponibilità aggiornata',cal_err:'Impossibile caricare automaticamente. ',cal_err_link:'Verifica su Airbnb →',
+    nights_label:'notte',nights_labels:'notti',
+  },
+  en:{
+    nav_gallery:'The Villa',nav_story:'Our Story',nav_services:'Services',nav_reviews:'Reviews',nav_contact:'Contact',nav_book:'Book',
+    hero_reviews:'99 reviews on Airbnb →',hero_superhost:'Superhost · 12 years',
+    hero_title:'The sea,<br><em>without limits</em>',
+    hero_sub:'Villa Rocca is an exclusive beachfront villa with direct beach access, three double bedrooms, private garden and breathtaking sunsets. Fully renovated in 2026.',
+    hero_cta1:'Book directly',hero_cta2:'Discover the villa',
+    rib_guests:'Max guests',rib_rooms:'Double bedrooms',rib_sea:'From the sea',rib_reviews:'Airbnb reviews',
+    gal_label:'The Villa',gal_title:'Beachfront,<br><em>always</em>',
+    gal_text:'The garden gate opens directly onto the beach of Flumini. No road to cross. Just you, the sand and the crystal-clear sea of Sardinia.',
+    gal_quote:'"Waking up to the gentle rhythm of the waves, walking barefoot through the garden and opening the gate — the sea just steps away."',
+    room1:'Master Bedroom 1',room2:'Master Bedroom 2',room3:'Third Bedroom',room4:'Living Room',
+    story_label:'Our story',story_title:'A piece<br><em>of the heart</em>',
+    story_quote:'"It was built when my mother was just a few months old. Here I took my first dive — and today the same sea welcomes my children."',
+    story_p1:'In 2026 the villa was completely renovated: <strong>new floors throughout</strong>, contemporary furnishings, two master bedrooms with private en suite bathrooms. But the soul remained the same.',
+    story_p2:'The large seafront garden is the heart of the house — ideal for long family lunches, sunset aperitivos and <strong>dinners under the Sardinian stars</strong>.',
+    story_host:'Host: Matteo · Superhost · 12 years · Responds within 1 hour · IT, EN, FR, ES',
+    ext_label:'Services',ext_title:'Everything included,<br><em>and a little more</em>',
+    e1_t:'Direct beach access',e1_p:'Private gate onto Flumini beach.',
+    e2_t:'Private Chef',e2_p:'Sardinian chef in villa on request.',
+    e3_t:'Airport Transfer',e3_p:'To/from Cagliari-Elmas on request.',
+    e4_t:'Hotel-quality linen',e4_p:'Professional bed and bath linen included.',
+    e5_t:'Fireplace & Living',e5_p:'Living area with stone fireplace.',
+    e6_t:'Full comfort',e6_p:'A/C, fibre Wi-Fi, fully equipped kitchen.',
+    on_request:'On request',
+    bk_label:'Book directly',bk_title:'No middlemen,<br><em>no commissions</em>',
+    bk_loc:'Quartu Sant\'Elena · Flumini · Beachfront',bk_per_night:'PER NIGHT · VAT INCLUDED · FROM APRIL 2026',
+    bk_save:'💸 Save ~15% vs Airbnb',
+    inc1:'Check-in from 14:00 · Check-out by 10:00',inc2:'Professional bed and bath linen',
+    inc3:'Final cleaning included',inc4:'Email support within 1 hour',
+    inc5:'Free cancellation up to 14 days before',inc6:'Welcome kit with local Sardinian products',
+    cal_loading:'Loading availability from Airbnb…',
+    d_mon:'Mon',d_tue:'Tue',d_wed:'Wed',d_thu:'Thu',d_fri:'Fri',d_sat:'Sat',d_sun:'Sun',
+    leg_sel:'Selected',leg_bk:'Unavailable',
+    checkin:'Check-in',checkout:'Check-out',guests:'Guests',cleaning:'Final cleaning',total:'Total',
+    payment:'Secure payment with Stripe',
+    bk_btn_default:'Select dates to proceed',bk_btn_checkout:'Select check-out date',
+    bk_btn_pay:'Confirm & Pay',
+    ical_title:'📡 Calendar synced with Airbnb.',ical_sub:'Booked dates are read in real time from the Airbnb calendar.',
+    rev_label:'Reviews',rev_title:'What guests<br><em>say</em>',rev_count:'99 VERIFIED REVIEWS',rev_link:'Read all on Airbnb →',
+    r1_text:'A magical place. The gate that opens directly onto the beach is something I will never forget. Matteo was an impeccable host, available at all times.',r1_auth:'Giulia M. · July 2024',
+    r2_text:'Two weeks with the family. The kids didn\'t want to go home. Unbeatable location, well-kept and comfortable house. We will definitely be back.',r2_auth:'Thomas B. · August 2024',
+    r3_text:'The best stay in years. Dinner with the private Sardinian chef was the highlight of the holiday. The villa is exactly as in the photos.',r3_auth:'Federica L. · June 2024',
+    ct_label:'Contact',ct_title:'Questions?<br><em>Write to us</em>',
+    ct_text:'We are available for information about the villa, nearby beaches, or to arrange extras such as private chef or airport transfer.',
+    ct_loc_l:'Location',ct_resp_l:'Response',ct_resp_v:'Within 1 hour',
+    f_name:'Full name',f_name_ph:'John Smith',f_period:'Period of interest',f_period_ph:'e.g. July 2026',
+    f_guests:'Number of guests',f_msg:'Message',f_msg_ph:'Write your question…',f_send:'Send message →',
+    toast_contact_t:'Message sent',toast_contact_m:'We will reply within a few hours. Thank you!',
+    toast_book_t:'Request sent',toast_book_m:'We will contact you shortly to confirm.',
+    cal_ok:'Availability updated',cal_err:'Could not load automatically. ',cal_err_link:'Check on Airbnb →',
+    nights_label:'night',nights_labels:'nights',
+  },
+  fr:{
+    nav_gallery:'La Villa',nav_story:'Notre Histoire',nav_services:'Services',nav_reviews:'Avis',nav_contact:'Contact',nav_book:'Réserver',
+    hero_reviews:'99 avis sur Airbnb →',hero_superhost:'Superhost · 12 ans',
+    hero_title:'La mer,<br><em>sans frontières</em>',
+    hero_sub:'Villa Rocca est une villa exclusive en bord de mer avec accès direct à la plage, trois chambres doubles, jardin privé et couchers de soleil à couper le souffle. Entièrement rénovée en 2026.',
+    hero_cta1:'Réserver directement',hero_cta2:'Découvrir la villa',
+    rib_guests:'Hôtes max',rib_rooms:'Chambres doubles',rib_sea:'De la mer',rib_reviews:'avis Airbnb',
+    gal_label:'La Villa',gal_title:'En bord de mer,<br><em>toujours</em>',
+    gal_text:'Le portail du jardin s\'ouvre directement sur la plage de Flumini. Aucune route à traverser. Juste vous, le sable et la mer cristalline de Sardaigne.',
+    gal_quote:'"Se réveiller au rythme doux des vagues, traverser le jardin pieds nus et ouvrir le portail — la mer à quelques pas."',
+    room1:'Chambre Master 1',room2:'Chambre Master 2',room3:'Troisième Chambre',room4:'Salon & Séjour',
+    story_label:'Notre histoire',story_title:'Un morceau<br><em>de cœur</em>',
+    story_quote:'"Elle a été construite quand ma mère avait quelques mois. Ici j\'ai fait mon premier plongeon — et aujourd\'hui la même mer accueille mes enfants."',
+    story_p1:'En 2026, la villa a été entièrement rénovée : <strong>nouveaux sols dans toute la maison</strong>, mobilier contemporain, deux chambres master avec salle de bain privée. Mais l\'âme est restée la même.',
+    story_p2:'Le grand jardin en bord de mer est le cœur de la maison — idéal pour de longs déjeuners en famille, des apéritifs au coucher du soleil et <strong>des dîners sous les étoiles sardes</strong>.',
+    story_host:'Hôte : Matteo · Superhost · 12 ans · Répond en 1 heure · IT, EN, FR, ES',
+    ext_label:'Services',ext_title:'Tout inclus,<br><em>et un peu plus</em>',
+    e1_t:'Accès direct à la mer',e1_p:'Portail privé sur la plage de Flumini.',
+    e2_t:'Chef Privé',e2_p:'Chef sarde en villa sur demande.',
+    e3_t:'Transfert Aéroport',e3_p:'Vers/depuis Cagliari-Elmas sur demande.',
+    e4_t:'Linge Hôtelier',e4_p:'Linge de lit et bain professionnel inclus.',
+    e5_t:'Cheminée & Salon',e5_p:'Espace salon avec cheminée en pierre.',
+    e6_t:'Confort Complet',e6_p:'Clim, Wi-Fi fibre, cuisine équipée.',
+    on_request:'Sur demande',
+    bk_label:'Réserver directement',bk_title:'Sans intermédiaires,<br><em>sans commissions</em>',
+    bk_loc:'Quartu Sant\'Elena · Flumini · Bord de mer',bk_per_night:'PAR NUIT · TVA INCLUSE · DÈS AVRIL 2026',
+    bk_save:'💸 Économisez ~15% vs Airbnb',
+    inc1:'Check-in dès 14h · Check-out avant 10h',inc2:'Linge de lit et bain professionnel',
+    inc3:'Ménage final inclus',inc4:'Assistance email en 1 heure',
+    inc5:'Annulation gratuite jusqu\'à 14 jours avant',inc6:'Kit de bienvenue avec produits locaux sardes',
+    cal_loading:'Chargement des disponibilités depuis Airbnb…',
+    d_mon:'Lun',d_tue:'Mar',d_wed:'Mer',d_thu:'Jeu',d_fri:'Ven',d_sat:'Sam',d_sun:'Dim',
+    leg_sel:'Sélectionné',leg_bk:'Indisponible',
+    checkin:'Arrivée',checkout:'Départ',guests:'Hôtes',cleaning:'Ménage final',total:'Total',
+    payment:'Paiement sécurisé avec Stripe',
+    bk_btn_default:'Sélectionnez les dates',bk_btn_checkout:'Sélectionnez la date de départ',
+    bk_btn_pay:'Confirmer et Payer',
+    ical_title:'📡 Calendrier synchronisé avec Airbnb.',ical_sub:'Les dates réservées sont lues en temps réel depuis Airbnb.',
+    rev_label:'Avis',rev_title:'Ce que disent<br><em>les hôtes</em>',rev_count:'99 AVIS VÉRIFIÉS',rev_link:'Lire tous sur Airbnb →',
+    r1_text:'Un endroit magique. Le portail qui s\'ouvre directement sur la plage est quelque chose que je n\'oublierai jamais. Matteo a été un hôte impeccable.',r1_auth:'Giulia M. · Juillet 2024',
+    r2_text:'Deux semaines en famille. Les enfants ne voulaient pas rentrer. Emplacement imbattable, maison bien entretenue et confortable. On reviendra.',r2_auth:'Thomas B. · Août 2024',
+    r3_text:'Le meilleur séjour de ces dernières années. Le dîner avec le chef privé sarde était le point culminant des vacances.',r3_auth:'Federica L. · Juin 2024',
+    ct_label:'Contact',ct_title:'Des questions ?<br><em>Écrivez-nous</em>',
+    ct_text:'Nous sommes disponibles pour toute information sur la villa, les plages environnantes, ou pour organiser des services supplémentaires.',
+    ct_loc_l:'Lieu',ct_resp_l:'Réponse',ct_resp_v:'En 1 heure',
+    f_name:'Nom et Prénom',f_name_ph:'Jean Dupont',f_period:'Période souhaitée',f_period_ph:'ex. Juillet 2026',
+    f_guests:'Nombre d\'hôtes',f_msg:'Message',f_msg_ph:'Écrivez votre question…',f_send:'Envoyer →',
+    toast_contact_t:'Message envoyé',toast_contact_m:'Nous répondrons dans les prochaines heures.',
+    toast_book_t:'Demande envoyée',toast_book_m:'Nous vous contacterons pour confirmer.',
+    cal_ok:'Disponibilités mises à jour',cal_err:'Chargement impossible. ',cal_err_link:'Vérifier sur Airbnb →',
+    nights_label:'nuit',nights_labels:'nuits',
+  },
+  de:{
+    nav_gallery:'Die Villa',nav_story:'Unsere Geschichte',nav_services:'Services',nav_reviews:'Bewertungen',nav_contact:'Kontakt',nav_book:'Buchen',
+    hero_reviews:'99 Bewertungen auf Airbnb →',hero_superhost:'Superhost · 12 Jahre',
+    hero_title:'Das Meer,<br><em>grenzenlos</em>',
+    hero_sub:'Villa Rocca ist eine exklusive Strandvilla mit direktem Strandzugang, drei Doppelzimmern, privatem Garten und atemberaubenden Sonnenuntergängen. Vollständig renoviert 2026.',
+    hero_cta1:'Direkt buchen',hero_cta2:'Die Villa entdecken',
+    rib_guests:'Max. Gäste',rib_rooms:'Doppelzimmer',rib_sea:'Vom Meer',rib_reviews:'Airbnb Bewertungen',
+    gal_label:'Die Villa',gal_title:'Am Meer,<br><em>immer</em>',
+    gal_text:'Das Gartentor öffnet sich direkt zum Strand von Flumini. Keine Straße zu überqueren. Nur Sie, der Sand und das kristallklare Meer Sardiniens.',
+    gal_quote:'"Aufwachen im sanften Rhythmus der Wellen, barfuß durch den Garten gehen und das Tor öffnen — das Meer nur wenige Schritte entfernt."',
+    room1:'Master Schlafzimmer 1',room2:'Master Schlafzimmer 2',room3:'Drittes Schlafzimmer',room4:'Wohnzimmer',
+    story_label:'Unsere Geschichte',story_title:'Ein Stück<br><em>Herzblut</em>',
+    story_quote:'"Sie wurde gebaut, als meine Mutter wenige Monate alt war. Hier machte ich meinen ersten Sprung ins Meer — und heute begrüßt dasselbe Meer meine Kinder."',
+    story_p1:'2026 wurde die Villa vollständig renoviert: <strong>neue Böden im gesamten Haus</strong>, zeitgenössische Möbel, zwei Masterzimmer mit privatem Bad en suite. Die Seele blieb dieselbe.',
+    story_p2:'Der große Garten am Meer ist das Herzstück des Hauses — ideal für lange Familienessen, Sonnenuntergangs-Aperitifs und <strong>Abendessen unter den sardischen Sternen</strong>.',
+    story_host:'Gastgeber: Matteo · Superhost · 12 Jahre · Antwortet innerhalb 1 Stunde · IT, EN, FR, ES',
+    ext_label:'Services',ext_title:'Alles inklusive,<br><em>und noch mehr</em>',
+    e1_t:'Direkter Strandzugang',e1_p:'Privates Tor zum Flumini-Strand.',
+    e2_t:'Privatkoch',e2_p:'Sardischer Koch in der Villa auf Anfrage.',
+    e3_t:'Flughafentransfer',e3_p:'Von/nach Cagliari-Elmas auf Anfrage.',
+    e4_t:'Hotelwäsche',e4_p:'Professionelle Bett- und Badetücher inklusive.',
+    e5_t:'Kamin & Wohnzimmer',e5_p:'Wohnbereich mit Steinkamin.',
+    e6_t:'Vollkomfort',e6_p:'Klimaanlage, Glasfaser-WLAN, ausgestattete Küche.',
+    on_request:'Auf Anfrage',
+    bk_label:'Direkt buchen',bk_title:'Keine Vermittler,<br><em>keine Provisionen</em>',
+    bk_loc:'Quartu Sant\'Elena · Flumini · Direkt am Meer',bk_per_night:'PRO NACHT · INKL. MWST · AB APRIL 2026',
+    bk_save:'💸 ~15% günstiger als Airbnb',
+    inc1:'Check-in ab 14:00 · Check-out bis 10:00',inc2:'Professionelle Bett- und Badetücher',
+    inc3:'Endreinigung inklusive',inc4:'E-Mail-Support innerhalb 1 Stunde',
+    inc5:'Kostenlose Stornierung bis 14 Tage vorher',inc6:'Willkommenspaket mit lokalen sardischen Produkten',
+    cal_loading:'Verfügbarkeit von Airbnb wird geladen…',
+    d_mon:'Mo',d_tue:'Di',d_wed:'Mi',d_thu:'Do',d_fri:'Fr',d_sat:'Sa',d_sun:'So',
+    leg_sel:'Ausgewählt',leg_bk:'Nicht verfügbar',
+    checkin:'Check-in',checkout:'Check-out',guests:'Gäste',cleaning:'Endreinigung',total:'Gesamt',
+    payment:'Sichere Zahlung mit Stripe',
+    bk_btn_default:'Daten auswählen',bk_btn_checkout:'Abreisedatum wählen',
+    bk_btn_pay:'Bestätigen & Bezahlen',
+    ical_title:'📡 Kalender mit Airbnb synchronisiert.',ical_sub:'Gebuchte Daten werden in Echtzeit aus dem Airbnb-Kalender gelesen.',
+    rev_label:'Bewertungen',rev_title:'Was Gäste<br><em>sagen</em>',rev_count:'99 VERIFIZIERTE BEWERTUNGEN',rev_link:'Alle auf Airbnb lesen →',
+    r1_text:'Ein magischer Ort. Das Tor, das sich direkt zum Strand öffnet, ist etwas, das ich nie vergessen werde. Matteo war ein tadellos Gastgeber.',r1_auth:'Giulia M. · Juli 2024',
+    r2_text:'Zwei Wochen mit der Familie. Die Kinder wollten nicht nach Hause. Unschlagbare Lage, gepflegtes und komfortables Haus. Wir kommen definitiv wieder.',r2_auth:'Thomas B. · August 2024',
+    r3_text:'Der schönste Aufenthalt seit Jahren. Das Abendessen mit dem privaten sardischen Koch war der Höhepunkt des Urlaubs.',r3_auth:'Federica L. · Juni 2024',
+    ct_label:'Kontakt',ct_title:'Fragen?<br><em>Schreiben Sie uns</em>',
+    ct_text:'Wir stehen für Informationen über die Villa, Strände in der Umgebung oder die Organisation von Extras wie Privatkoch oder Transfer zur Verfügung.',
+    ct_loc_l:'Lage',ct_resp_l:'Antwort',ct_resp_v:'Innerhalb 1 Stunde',
+    f_name:'Vor- und Nachname',f_name_ph:'Max Mustermann',f_period:'Gewünschter Zeitraum',f_period_ph:'z.B. Juli 2026',
+    f_guests:'Anzahl Gäste',f_msg:'Nachricht',f_msg_ph:'Schreiben Sie Ihre Frage…',f_send:'Nachricht senden →',
+    toast_contact_t:'Nachricht gesendet',toast_contact_m:'Wir antworten innerhalb weniger Stunden.',
+    toast_book_t:'Anfrage gesendet',toast_book_m:'Wir werden Sie zur Bestätigung kontaktieren.',
+    cal_ok:'Verfügbarkeit aktualisiert',cal_err:'Automatisches Laden nicht möglich. ',cal_err_link:'Auf Airbnb prüfen →',
+    nights_label:'Nacht',nights_labels:'Nächte',
+  },
+  es:{
+    nav_gallery:'La Villa',nav_story:'Nuestra Historia',nav_services:'Servicios',nav_reviews:'Reseñas',nav_contact:'Contacto',nav_book:'Reservar',
+    hero_reviews:'99 reseñas en Airbnb →',hero_superhost:'Superhost · 12 años',
+    hero_title:'El mar,<br><em>sin límites</em>',
+    hero_sub:'Villa Rocca es una exclusiva villa frente al mar con acceso directo a la playa, tres dormitorios dobles, jardín privado y puestas de sol impresionantes. Totalmente renovada en 2026.',
+    hero_cta1:'Reservar directamente',hero_cta2:'Descubrir la villa',
+    rib_guests:'Huéspedes máx',rib_rooms:'Dormitorios dobles',rib_sea:'Del mar',rib_reviews:'reseñas Airbnb',
+    gal_label:'La Villa',gal_title:'Frente al mar,<br><em>siempre</em>',
+    gal_text:'La puerta del jardín se abre directamente a la playa de Flumini. Sin cruzar ninguna calle. Solo tú, la arena y el mar cristalino de Cerdeña.',
+    gal_quote:'"Despertarse con el suave ritmo de las olas, cruzar el jardín descalzo y abrir la puerta — el mar a pocos pasos."',
+    room1:'Dormitorio Master 1',room2:'Dormitorio Master 2',room3:'Tercer Dormitorio',room4:'Sala de Estar',
+    story_label:'Nuestra historia',story_title:'Un trozo<br><em>de corazón</em>',
+    story_quote:'"Fue construida cuando mi madre tenía pocos meses. Aquí di mi primer chapuzón — y hoy el mismo mar acoge a mis hijos."',
+    story_p1:'En 2026 la villa fue completamente renovada: <strong>nuevos suelos en toda la casa</strong>, mobiliario contemporáneo, dos habitaciones master con baño privado en suite. Pero el alma quedó igual.',
+    story_p2:'El amplio jardín frente al mar es el corazón de la casa — ideal para largos almuerzos familiares, aperitivos al atardecer y <strong>cenas bajo las estrellas sardas</strong>.',
+    story_host:'Anfitrión: Matteo · Superhost · 12 años · Responde en 1 hora · IT, EN, FR, ES',
+    ext_label:'Servicios',ext_title:'Todo incluido,<br><em>y algo más</em>',
+    e1_t:'Acceso directo al mar',e1_p:'Puerta privada a la playa de Flumini.',
+    e2_t:'Chef Privado',e2_p:'Chef sardo en villa bajo petición.',
+    e3_t:'Transfer Aeropuerto',e3_p:'Hacia/desde Cagliari-Elmas bajo petición.',
+    e4_t:'Ropa de cama hotelera',e4_p:'Sábanas y toallas profesionales incluidas.',
+    e5_t:'Chimenea & Salón',e5_p:'Zona de estar con chimenea de piedra.',
+    e6_t:'Confort Completo',e6_p:'A/C, Wi-Fi fibra, cocina equipada.',
+    on_request:'Bajo petición',
+    bk_label:'Reservar directamente',bk_title:'Sin intermediarios,<br><em>sin comisiones</em>',
+    bk_loc:'Quartu Sant\'Elena · Flumini · Frente al mar',bk_per_night:'POR NOCHE · IVA INCLUIDO · DESDE ABRIL 2026',
+    bk_save:'💸 Ahorra ~15% vs Airbnb',
+    inc1:'Check-in desde las 14:00 · Check-out antes de las 10:00',inc2:'Ropa de cama y baño profesional',
+    inc3:'Limpieza final incluida',inc4:'Asistencia por email en 1 hora',
+    inc5:'Cancelación gratuita hasta 14 días antes',inc6:'Kit de bienvenida con productos locales sardos',
+    cal_loading:'Cargando disponibilidad desde Airbnb…',
+    d_mon:'Lun',d_tue:'Mar',d_wed:'Mié',d_thu:'Jue',d_fri:'Vie',d_sat:'Sáb',d_sun:'Dom',
+    leg_sel:'Seleccionado',leg_bk:'No disponible',
+    checkin:'Check-in',checkout:'Check-out',guests:'Huéspedes',cleaning:'Limpieza final',total:'Total',
+    payment:'Pago seguro con Stripe',
+    bk_btn_default:'Selecciona las fechas',bk_btn_checkout:'Selecciona fecha de salida',
+    bk_btn_pay:'Confirmar y Pagar',
+    ical_title:'📡 Calendario sincronizado con Airbnb.',ical_sub:'Las fechas ocupadas se leen en tiempo real desde Airbnb.',
+    rev_label:'Reseñas',rev_title:'Qué dicen<br><em>los huéspedes</em>',rev_count:'99 RESEÑAS VERIFICADAS',rev_link:'Leer todas en Airbnb →',
+    r1_text:'Un lugar mágico. La puerta que se abre directamente a la playa es algo que no olvidaré. Matteo fue un anfitrión impecable, disponible en todo momento.',r1_auth:'Giulia M. · Julio 2024',
+    r2_text:'Dos semanas con la familia. Los niños no querían volver a casa. Ubicación inmejorable, casa bien cuidada y cómoda. Definitivamente volveremos.',r2_auth:'Thomas B. · Agosto 2024',
+    r3_text:'La mejor estancia de los últimos años. La cena con el chef privado sardo fue el punto culminante de las vacaciones.',r3_auth:'Federica L. · Junio 2024',
+    ct_label:'Contacto',ct_title:'¿Preguntas?<br><em>Escríbenos</em>',
+    ct_text:'Estamos disponibles para información sobre la villa, playas cercanas, o para organizar extras como chef privado o transfer.',
+    ct_loc_l:'Ubicación',ct_resp_l:'Respuesta',ct_resp_v:'En 1 hora',
+    f_name:'Nombre y Apellido',f_name_ph:'Juan García',f_period:'Período de interés',f_period_ph:'ej. Julio 2026',
+    f_guests:'Número de huéspedes',f_msg:'Mensaje',f_msg_ph:'Escribe tu pregunta…',f_send:'Enviar mensaje →',
+    toast_contact_t:'Mensaje enviado',toast_contact_m:'Responderemos en pocas horas. ¡Gracias!',
+    toast_book_t:'Solicitud enviada',toast_book_m:'Nos pondremos en contacto para confirmar.',
+    cal_ok:'Disponibilidad actualizada',cal_err:'No se pudo cargar automáticamente. ',cal_err_link:'Verificar en Airbnb →',
+    nights_label:'noche',nights_labels:'noches',
+  }
+};
+
+// ═══════════════════════════════════════════
+// 2. LINGUA — detect + switch
+// ═══════════════════════════════════════════
+const LANG_LABELS = {it:'IT',en:'EN',fr:'FR',de:'DE',es:'ES'};
+let currentLang = 'it';
+
+function detectLang(){
+  const stored = localStorage.getItem('vr_lang');
+  if(stored && TRANSLATIONS[stored]) return stored;
+  const browser = (navigator.language || navigator.userLanguage || 'it').slice(0,2).toLowerCase();
+  return TRANSLATIONS[browser] ? browser : 'it';
+}
+
+function applyLang(lang){
+  currentLang = lang;
+  localStorage.setItem('vr_lang', lang);
+  const T = TRANSLATIONS[lang];
+  // text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(T[key] !== undefined) el.innerHTML = T[key];
+  });
+  // placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if(T[key] !== undefined) el.placeholder = T[key];
+  });
+  // label button
+  document.getElementById('langLabel').textContent = LANG_LABELS[lang];
+  // active class
+  document.querySelectorAll('.lang-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  // update calendar day labels
+  renderCal();
+  // update booking button
+  upd();
+}
+
+// Language dropdown
+const langBtn = document.getElementById('langBtn');
+const langDrop = document.getElementById('langDrop');
+langBtn.addEventListener('click', e => { e.stopPropagation(); langDrop.classList.toggle('open'); });
+document.addEventListener('click', () => langDrop.classList.remove('open'));
+document.querySelectorAll('.lang-opt').forEach(btn => {
+  btn.addEventListener('click', () => { applyLang(btn.dataset.lang); langDrop.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════
+// 3. IMMAGINI — Airbnb con fallback Unsplash
+// ═══════════════════════════════════════════
+function loadImages(){
+  document.querySelectorAll('img[data-src]').forEach(img => {
+    const src = img.dataset.src;
+    const fallback = img.dataset.fallback;
+    const test = new Image();
+    test.onload = () => { img.src = src; };
+    test.onerror = () => { if(fallback) img.src = fallback; };
+    test.src = src;
+    // set fallback immediately so something shows while testing
+    if(fallback) img.src = fallback;
+  });
+}
+
+// ═══════════════════════════════════════════
+// 4. NAV
+// ═══════════════════════════════════════════
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 50), {passive:true});
+
+// ═══════════════════════════════════════════
+// 5. CALENDARIO — iCal live + fix navigazione
+// ═══════════════════════════════════════════
+const ICAL_URL = 'https://www.airbnb.com/calendar/ical/4011698.ics?t=01ab1c6708554292b7b7ee5ae24ca1a4';
+const PROXY = 'https://corsproxy.io/?url=';
+const PPD = 160, CLN = 100;
+let vy, vm, ci = null, co = null, gs = 2;
+let BOOKED = [];
+
+// Inizializza mese corrente
+const _now = new Date();
+vy = _now.getFullYear();
+vm = _now.getMonth();
+// Se prima di aprile 2026, salta ad aprile 2026
+if(vy < 2026 || (vy === 2026 && vm < 3)){ vy = 2026; vm = 3; }
+
+const pad = n => String(n).padStart(2,'0');
+const ds = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
+const do_ = s => { const [y,m,d] = s.split('-'); return new Date(+y,+m-1,+d); };
+const fmt = s => {
+  if(!s) return '—';
+  const T = TRANSLATIONS[currentLang];
+  const MN = currentLang === 'de'
+    ? ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
+    : currentLang === 'fr'
+    ? ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc']
+    : currentLang === 'es'
+    ? ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
+    : ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+  const d = do_(s);
+  return `${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`;
+};
+
+const MONTHS = {
+  it:['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'],
+  en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  fr:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
+  de:['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+  es:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+};
+
+function setCalStatus(msg){ document.getElementById('cnote').innerHTML = msg; }
+
+function parseIcal(text){
+  const dates = new Set();
+  const events = text.split('BEGIN:VEVENT');
+  for(const ev of events.slice(1)){
+    const dtStart = ev.match(/DTSTART(?:;VALUE=DATE)?[;:](\d{8})/);
+    const dtEnd   = ev.match(/DTEND(?:;VALUE=DATE)?[;:](\d{8})/);
+    if(!dtStart || !dtEnd) continue;
+    const toD = s => new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8));
+    let cur = toD(dtStart[1]);
+    const end = toD(dtEnd[1]);
+    while(cur < end){
+      dates.add(ds(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      cur.setDate(cur.getDate()+1);
+    }
+  }
+  return [...dates];
+}
+
+async function loadIcal(){
+  const T = TRANSLATIONS[currentLang];
+  setCalStatus(`<span>⏳</span><span>${T.cal_loading}</span>`);
+  try{
+    const res = await fetch(PROXY + encodeURIComponent(ICAL_URL), {signal: AbortSignal.timeout(9000)});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text = await res.text();
+    BOOKED = parseIcal(text);
+    const now = new Date().toLocaleTimeString(currentLang+'-IT',{hour:'2-digit',minute:'2-digit'});
+    setCalStatus(`<span>✅</span><span>${T.cal_ok} · ${now} · <a href="https://www.airbnb.it/rooms/4011698" target="_blank" style="color:var(--sea)">${T.cal_err_link}</a></span>`);
+  }catch(e){
+    setCalStatus(`<span>⚠️</span><span>${T.cal_err}<a href="https://www.airbnb.it/rooms/4011698" target="_blank" style="color:var(--sea)">${T.cal_err_link}</a></span>`);
+  }
+  renderCal();
+}
+
+function renderCal(){
+  const T = TRANSLATIONS[currentLang];
+  const MN = MONTHS[currentLang] || MONTHS.it;
+  document.getElementById('ct').textContent = `${MN[vm]} ${vy}`;
+
+  const g = document.getElementById('cg');
+  // preserve day-of-week headers, remove old day cells
+  const headers = [...g.querySelectorAll('.cwd')];
+  g.innerHTML = '';
+  // re-add updated headers
+  const dayKeys = ['d_mon','d_tue','d_wed','d_thu','d_fri','d_sat','d_sun'];
+  dayKeys.forEach(k => {
+    const el = document.createElement('div');
+    el.className = 'cwd';
+    el.textContent = T[k] || headers[dayKeys.indexOf(k)]?.textContent || '';
+    g.appendChild(el);
+  });
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const off = (new Date(vy, vm, 1).getDay() + 6) % 7;
+  const dim = new Date(vy, vm+1, 0).getDate();
+
+  for(let i = 0; i < off; i++){
+    const el = document.createElement('div'); el.className = 'cd em'; g.appendChild(el);
+  }
+  for(let d = 1; d <= dim; d++){
+    const el = document.createElement('div'); el.className = 'cd'; el.textContent = d;
+    const s = ds(vy, vm, d), td = do_(s);
+    if(BOOKED.includes(s)){
+      el.classList.add('bk');
+    } else if(td < today){
+      el.classList.add('ps');
+    } else {
+      if(s === ci || s === co) el.classList.add('sel');
+      else if(ci && co && s > ci && s < co) el.classList.add('rng');
+      const ts = ds(today.getFullYear(), today.getMonth(), today.getDate());
+      if(s === ts) el.classList.add('td');
+      el.addEventListener('click', () => pick(s));
+    }
+    g.appendChild(el);
+  }
+}
+
+function pick(s){
+  if(!ci || (ci && co)){ ci = s; co = null; }
+  else { if(s <= ci){ ci = s; co = null; } else { co = s; } }
+  upd(); renderCal();
+}
+
+function upd(){
+  const T = TRANSLATIONS[currentLang];
+  document.getElementById('ci').textContent = fmt(ci);
+  document.getElementById('co').textContent = fmt(co);
+  const pbd = document.getElementById('pbd'), sw = document.getElementById('sw'), bb = document.getElementById('bb');
+  if(ci && co){
+    const n = Math.round((do_(co) - do_(ci)) / 86400000);
+    const sub = n * PPD, tot = sub + CLN;
+    const nl = `${n} ${n === 1 ? T.nights_label : T.nights_labels} × €${PPD}`;
+    document.getElementById('nl').textContent = nl;
+    document.getElementById('na').textContent = `€${sub}`;
+    document.getElementById('gt').textContent = `€${tot}`;
+    pbd.style.display = 'block'; sw.style.display = 'block';
+    bb.textContent = `${T.bk_btn_pay} — €${tot}`; bb.disabled = false;
+    initS();
+  } else {
+    pbd.style.display = 'none'; sw.style.display = 'none';
+    bb.textContent = ci ? T.bk_btn_checkout : T.bk_btn_default;
+    bb.disabled = true;
+  }
+}
+
+document.getElementById('pm').addEventListener('click', () => { vm--; if(vm < 0){ vm = 11; vy--; } renderCal(); });
+document.getElementById('nm').addEventListener('click', () => { vm++; if(vm > 11){ vm = 0; vy++; } renderCal(); });
+document.getElementById('gm').addEventListener('click', () => { if(gs > 1){ gs--; document.getElementById('gc').textContent = gs; } });
+document.getElementById('gp').addEventListener('click', () => { if(gs < 6){ gs++; document.getElementById('gc').textContent = gs; } });
+
+// ═══════════════════════════════════════════
+// 6. STRIPE
+// ═══════════════════════════════════════════
+let srdy = false, stripe, card;
+function initS(){
+  if(srdy) return;
+  stripe = Stripe('pk_test_INSERISCI_CHIAVE_PUBBLICA_STRIPE');
+  const els = stripe.elements();
+  card = els.create('card',{style:{base:{fontFamily:"'Jost',sans-serif",fontWeight:'300',fontSize:'14px',color:'#1a1a1a','::placeholder':{color:'rgba(26,26,26,.25)'}}}});
+  card.mount('#ce');
+  card.on('change', e => { document.getElementById('ceerr').textContent = e.error ? e.error.message : ''; });
+  srdy = true;
+}
+
+document.getElementById('bb').addEventListener('click', async () => {
+  if(!ci || !co || !srdy) return;
+  const btn = document.getElementById('bb');
+  btn.disabled = true; btn.textContent = '…';
+  showToast(TRANSLATIONS[currentLang].toast_book_t, TRANSLATIONS[currentLang].toast_book_m);
+  setTimeout(() => { btn.disabled = false; upd(); }, 3500);
+});
+
+document.getElementById('cf').addEventListener('submit', e => {
+  e.preventDefault();
+  showToast(TRANSLATIONS[currentLang].toast_contact_t, TRANSLATIONS[currentLang].toast_contact_m);
+  e.target.reset();
+});
+
+function showToast(t, m){
+  document.getElementById('tt').textContent = t;
+  document.getElementById('tm').textContent = m;
+  const el = document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 4500);
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+currentLang = detectLang();
+applyLang(currentLang);
+loadImages();
+loadIcal();
+upd();
+</script>
+</body>
+</html>
